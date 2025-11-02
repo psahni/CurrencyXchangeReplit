@@ -16,6 +16,8 @@ Enable users to convert between 25+ major world currencies using real-time excha
 - Implemented API route to fetch live exchange rates from ExchangeRate-API
 - Added real-time conversion with automatic updates on input changes
 - Styled with responsive design and dark mode support
+- Fixed stale data bug by resetting state when amount is invalid
+- Implemented AbortController to prevent race conditions from in-flight requests
 
 ## Features
 1. **Live Exchange Rates**: Fetches real-time currency conversion rates
