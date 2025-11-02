@@ -103,7 +103,7 @@ export default function Home() {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
-            Currency Converter
+            Currency Converter App 2025 (PS)
           </h1>
           <p className="text-gray-600 dark:text-gray-300">
             Convert currencies with live exchange rates
