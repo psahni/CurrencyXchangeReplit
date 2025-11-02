@@ -40,18 +40,30 @@ export default function Home() {
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     if (amount && parseFloat(amount) > 0) {
-      convertCurrency();
+      convertCurrency(controller.signal);
+    } else {
+      setConvertedAmount(null);
+      setLastUpdated(null);
+      setLoading(false);
+      setError(null);
     }
+
+    return () => {
+      controller.abort();
+    };
   }, [amount, sourceCurrency, targetCurrency]);
 
-  const convertCurrency = async () => {
+  const convertCurrency = async (signal: AbortSignal) => {
     setLoading(true);
     setError(null);
     
     try {
       const response = await fetch(
-        `/api/exchange-rate?from=${sourceCurrency}&to=${targetCurrency}&amount=${amount}`
+        `/api/exchange-rate?from=${sourceCurrency}&to=${targetCurrency}&amount=${amount}`,
+        { signal }
       );
       
       if (!response.ok) {
@@ -59,13 +71,23 @@ export default function Home() {
       }
       
       const data = await response.json();
-      setConvertedAmount(data.convertedAmount);
-      setLastUpdated(data.lastUpdated);
-    } catch (err) {
-      setError("Unable to fetch exchange rates. Please try again later.");
-      setConvertedAmount(null);
+      
+      if (!signal.aborted) {
+        setConvertedAmount(data.convertedAmount);
+        setLastUpdated(data.lastUpdated);
+      }
+    } catch (err: unknown) {
+      if (err instanceof Error && err.name === 'AbortError') {
+        return;
+      }
+      if (!signal.aborted) {
+        setError("Unable to fetch exchange rates. Please try again later.");
+        setConvertedAmount(null);
+      }
     } finally {
-      setLoading(false);
+      if (!signal.aborted) {
+        setLoading(false);
+      }
     }
   };
 
