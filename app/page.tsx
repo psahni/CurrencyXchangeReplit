@@ -74,7 +74,14 @@ export default function Home() {
       
       if (!signal.aborted) {
         setConvertedAmount(data.convertedAmount);
-        setLastUpdated(data.lastUpdated);
+        const formattedDate = new Date(data.lastUpdated).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'numeric',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        setLastUpdated(formattedDate);
       }
     } catch (err: unknown) {
       if (err instanceof Error && err.name === 'AbortError') {

@@ -34,7 +34,6 @@ export async function GET(request: NextRequest) {
 
     const rate = data.rates[to];
     const convertedAmount = amount * rate;
-    const lastUpdated = new Date(data.date).toLocaleString();
 
     return NextResponse.json({
       from,
@@ -42,7 +41,7 @@ export async function GET(request: NextRequest) {
       amount,
       rate,
       convertedAmount,
-      lastUpdated,
+      lastUpdated: data.date,
     });
   } catch (error) {
     console.error("Error fetching exchange rate:", error);
